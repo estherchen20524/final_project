@@ -2,7 +2,7 @@
 #define STORE_H 
 
 typedef struct batch{
-    int id;
+    int id;         
     int qty, cost;
     struct batch *next;
 }batch;
@@ -10,6 +10,10 @@ typedef struct batch{
 typedef struct product{
     char pid[16], name[32];
     int price;
+    int gift_count;
+    int sale_count;
+    int checkout_count;
+    int stock;
     struct product *next;
     batch* b_head;
     batch* b_tail; 
@@ -65,5 +69,6 @@ int product_count();
 int batch_count();
 product* find_gift();
 void load(char* filename);
+void advice();
 
 #endif

@@ -92,9 +92,14 @@ int import(char* filename){
             p->price =-1;
             p->b_head = NULL;
             p->b_tail = NULL;
+            p->gift_count = 0;
+            p->sale_count = 0;
+            p->checkout_count = 0;
+            p->stock = 0;
             //新資料都要初始化
         }
         add_batch(p, qty, cost);
+        p->stock = product_qty(p);
         count++;
     }
     fclose(fp);

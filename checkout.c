@@ -25,6 +25,8 @@ void checkout(char* cid){
             subtotal = (p->price * curr->qty * 100 + 50) / 100 ;
             printf("  %s x%d @%d = %d\n", p->pid, curr->qty, p->price, subtotal);
         }
+        p->sale_count += curr->qty;
+        p->checkout_count++;
         total += subtotal;
         curr = curr->next;
     }
@@ -41,6 +43,7 @@ void checkout(char* cid){
             printf("GIFT_SHORT %d\n", k - count);
             break;
         }else{
+            gift->gift_count++;
             gift_cost = take_stock(gift, 1);
             printf("GIFT %s @%d\n", gift->pid, gift_cost);
             profit -= gift_cost;

@@ -57,6 +57,8 @@ int main(){
             char pid[16];
             scanf("%s", pid);
             query(pid);
+        }else if(strcmp(first, "ADVICE") == 0){
+            advice();
         }else if(strcmp(first, "REPORT") == 0){
             report();                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
         }else if(strcmp(first, "QUIT") == 0){

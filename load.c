@@ -37,6 +37,10 @@ void load(char* filename){
         p_new->b_head = NULL;
         p_new->b_tail = NULL;
         p_new->next = NULL;
+        p_new->gift_count = 0;
+        p_new->sale_count = 0;
+        p_new->checkout_count = 0;
+        p_new->stock = 0;
         if(pre == NULL){
             p_head = p_new;
         }else{
@@ -61,7 +65,8 @@ void load(char* filename){
         int id, qty, cost;
         sscanf(line, "%s %d %d %d", pid, &id, &qty, &cost);
         product* p = find_pid(pid);
-        add_batch(p, qty, cost); // 裡面包含total_times++; 所以一開始要初始化       
+        add_batch(p, qty, cost); // 裡面包含total_times++; 所以一開始要初始化     
+        p->stock = product_qty(p);  
         p->b_tail->id = id;
     }
     total_times = next_id;
